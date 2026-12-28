@@ -1,33 +1,26 @@
 class Solution {
 public:
     int countGoodArrays(vector<int>& nums) {
-        const int MOD = 1e9 + 7;
         int n = nums.size();
-        vector<long long> dp(102, 0);
-
-        for (int v = 1; v <= nums[0]; ++v) dp[v] = 1;
-
-        for (int i = 1; i < n; ++i) {
-            vector<long long> ndp(102, 0);
-            for (int v = 1; v <= nums[i]; ++v) {
-                ndp[v] = (dp[v - 1] + dp[v] + dp[v + 1]) % MOD;
-            }
-            dp = move(ndp);
+        int mod = 1e9+7;
+        vector<int> dp(102,0);
+        for (int i =1;i<=nums[0];i++) {
+            dp[i] = 1;
         }
-
-        long long ans = 0;
-        for (int v = 1; v <= nums[n - 1]; ++v) ans = (ans + dp[v]) % MOD;
+        for (int i =1;i<n;i++) {
+            int prev = 0;
+            for (int j = 1;j<=101;j++) {
+                if (j <= nums[i]) {
+                    int ans = ((prev+ dp[j])%mod + dp[j+1])%mod;
+                    prev = dp[j];
+                    dp[j] = ans;    
+                } else {
+                    dp[j] = 0;
+                }
+            }
+        }
+        int ans = 0;
+        for (int x : dp) ans = (ans + x)%mod;
         return ans;
     }
-
-
-
-
-
-
-
-
-
-
-
 };
